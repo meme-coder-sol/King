@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>King With No Crown</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #000;
+            color: #fff;
+            text-align: center;
+        }
+
+
+        .video-container {
+            position: relative;
+        }
+
+        video {
+            width: 50%;
+            height: auto;
+        }
+
+        .controls {
+            margin: 10px;
+        }
+
+        button {
+            padding: 10px 16px;
+            margin: 5px;
+            border: none;
+            border-radius: 8px;
+            background: #111;
+            color: #fff;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background: #333;
+        }
+
+        #lyrics {
+            display: none;
+            white-space: pre-wrap;
+            padding: 20px;
+            text-align: left;
+            max-width: 800px;
+            margin: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+
+
+
+    <!-- LOOP VIDEO -->
+    <div class="video-container">
+        <video id="bgVideo" autoplay loop muted>
+            <source src="video.mp4" type="video/mp4">
+        </video>
+
+        <div class="controls">
+            <button onclick="togglePlay()">Pause / Play</button>
+            <button onclick="toggleMute()">Mute / Unmute</button>
+        </div>
+    </div>
+
+    <!-- SONG UPLOAD -->
+    <input type="file" id="audioFile" accept="audio/*">
+    <br>
+    <button onclick="playAudio()">Play Song</button>
+    <button onclick="pauseAudio()">Pause Song</button>
+
+    <audio id="audioPlayer" src="King With No Crown (1).mp3.mpeg"></audio>
+
+    <!-- LYRICS BUTTON -->
+    <div>
+        <button onclick="toggleLyrics()">Show / Hide Lyrics</button>
+    </div>
+
+    <div id="lyrics">
+        Yeah…
+        From the top to the fall,
+        Listen…
+
+        Verse 1
+        I’m the king of Mexico, yeah I ran the game,
+        Money, power, respect — everybody knew my name,
+        Stacks on stacks, yeah the empire tall,
+        When I walked in the room, you could feel that wall.
+
+        I ruled the streets, had the night on lock,
+        No fear in my heart, never watched the clock,
+        Weapons on me, yeah I lived that life,
+        Fast lane dreams cut sharp like a knife.
+
+        Hook
+        I had money, I had fame, I had everything to prove,
+        Whole world watching every single move,
+        They were scared, yeah they knew my name,
+        But love hit different — that’s the realest pain.
+
+        Verse 2
+        Smoke in the air, shadows on my throne,
+        Built an empire but I stood alone,
+        Thought I’d live forever in the power and lights,
+        Didn’t see the fall hiding in the nights.
+
+        World was mine, yeah I felt untouchable,
+        Heart turned cold, mind unstoppable,
+        But every king got a story that ends,
+        Sometimes it ain’t bullets — sometimes it’s friends.
+
+        Hook
+        I had money, I had fame, I had everything to lose,
+        Power don’t matter when fate gonna choose,
+        They feared the fire, they feared the name,
+        But love pulled the trigger, changed the game.
+
+        Outro
+        Now the throne just echoes my past,
+        All that power never really lasts,
+        From a king to a memory in the blue,
+        Yeah… I lost it all because of you.
+    </div>
+
+    <script>
+        const video = document.getElementById("bgVideo");
+        function togglePlay() {
+            if (video.paused) { video.play(); } else { video.pause(); }
+        }
+        function toggleMute() {
+            video.muted = !video.muted;
+        }
+
+        const audioPlayer = document.getElementById("audioPlayer");
+        document.getElementById("audioFile").addEventListener("change", function (e) {
+            const file = e.target.files[0];
+            if (file) {
+                audioPlayer.src = URL.createObjectURL(file);
+            }
+        });
+
+        function playAudio() { audioPlayer.play(); }
+        function pauseAudio() { audioPlayer.pause(); }
+
+        function toggleLyrics() {
+            const l = document.getElementById("lyrics");
+            l.style.display = l.style.display === "none" ? "block" : "none";
+        }
+    </script>
+
+</body>
+
+</html>
